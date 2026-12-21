@@ -44,7 +44,9 @@ Checked on this build: start, display and touch, setup, LTE data, SELinux enforc
 
 Checked on the test build before it, with the same kernel and drivers but SELinux permissive: Wi-Fi 2.4/5 GHz, Bluetooth audio, speaker and microphone, USB-C headphones, cameras (photo and video), GPS, calls (3G), SMS/MMS, microSD, USB OTG, USB tethering, rotation and automatic brightness, charging while powered off.
 
-**Not tested yet:** installing with this ZIP and with the rebuilt TWRP on a real tablet (the ROM images were installed with a PC script; the ZIP was tested with simulated partitions, TWRP in an emulator), and Google apps on this build.
+Checked on a real T1A1 tablet: TWRP start in both slots, installing this ZIP in TWRP, writing `boot_b` and switching slots with the ROM's own fastboot.
+
+**Not tested yet:** the ADB Sideload menu of TWRP with this ZIP, installing from a microSD card, the first steps from stock Android, and Google apps on this build.
 
 ### Known issues
 
@@ -102,6 +104,18 @@ It writes the ROM to slot b, TWRP to slot a, and erases user data. No separate w
 ### Google apps (optional, not tested on this build)
 
 Install them **before the first start**: in TWRP choose **Reboot → Recovery** to open the ROM's own LineageOS recovery, then **Apply update → Apply from ADB** and sideload a MindTheGapps package for Android 17, arm64. Do not install them from TWRP, which can pick the wrong slot. Get them from their official source; they are not distributed here.
+
+## Back to TWRP later
+
+TWRP stays in slot a. With USB debugging on:
+
+```
+adb reboot fastboot
+fastboot set_active a
+fastboot reboot
+```
+
+To return to the ROM, choose **Reboot → Fastboot** in TWRP, then run `fastboot set_active b` and `fastboot reboot`.
 
 ## Back to stock
 

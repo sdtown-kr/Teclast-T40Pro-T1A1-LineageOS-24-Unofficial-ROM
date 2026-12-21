@@ -44,7 +44,9 @@
 
 직전 시험 빌드에서 확인(커널과 드라이버는 같고 SELinux만 Permissive): Wi-Fi 2.4/5GHz, 블루투스 오디오, 스피커와 마이크, USB-C 이어폰, 카메라(사진, 동영상), GPS, 통화(3G), SMS/MMS, microSD, USB OTG, USB 테더링, 자동 회전과 자동 밝기, 전원 끈 상태의 충전.
 
-**아직 확인하지 않은 것:** 이 ZIP과 새 커널로 다시 만든 TWRP의 실기기 설치(롬 이미지 자체는 PC 스크립트로 설치했고, ZIP은 가상 파티션에서, TWRP는 에뮬레이터에서 시험함), 이 빌드에서의 구글 앱 설치.
+T1A1 실기기에서 확인: 두 슬롯에서 TWRP 부팅, TWRP에서 이 ZIP 설치, 롬의 fastboot로 `boot_b` 쓰기와 슬롯 전환.
+
+**아직 확인하지 않은 것:** TWRP의 ADB Sideload 메뉴로 이 ZIP 설치, microSD 카드로 설치, 순정 안드로이드에서 시작하는 첫 단계, 이 빌드에서의 구글 앱 설치.
 
 ### 알려진 문제
 
@@ -102,6 +104,18 @@ ZIP은 먼저 기기를 검사하고, **예상한 펌웨어의 T1A1이 아니면
 ### 구글 앱 (선택, 이 빌드에서는 미확인)
 
 **첫 부팅 전에** 설치하세요. TWRP에서 **Reboot → Recovery**로 롬에 들어 있는 LineageOS 리커버리를 열고, **Apply update → Apply from ADB**에서 Android 17 arm64용 MindTheGapps를 sideload합니다. TWRP에서 설치하면 다른 슬롯에 설치될 수 있으니 피하세요. 구글 앱은 여기서 배포하지 않으므로 공식 배포처에서 받으세요.
+
+## 나중에 TWRP로 들어가기
+
+TWRP는 a 슬롯에 남아 있습니다. USB 디버깅을 켠 상태에서 실행합니다.
+
+```
+adb reboot fastboot
+fastboot set_active a
+fastboot reboot
+```
+
+롬으로 돌아가려면 TWRP에서 **Reboot → Fastboot**를 누른 뒤 `fastboot set_active b`, `fastboot reboot`를 실행합니다.
 
 ## 순정으로 돌아가기
 
