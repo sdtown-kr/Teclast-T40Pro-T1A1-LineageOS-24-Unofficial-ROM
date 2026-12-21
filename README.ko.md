@@ -44,9 +44,9 @@
 
 직전 시험 빌드에서 확인(커널과 드라이버는 같고 SELinux만 Permissive): Wi-Fi 2.4/5GHz, 블루투스 오디오, 스피커와 마이크, USB-C 이어폰, 카메라(사진, 동영상), GPS, 통화(3G), SMS/MMS, microSD, USB OTG, USB 테더링, 자동 회전과 자동 밝기, 전원 끈 상태의 충전.
 
-T1A1 실기기에서 확인: 두 슬롯에서 TWRP 부팅, TWRP의 ADB Sideload 메뉴로 이 ZIP 설치, 롬의 fastboot로 `boot_b` 쓰기와 슬롯 전환.
+T1A1 실기기에서 확인: 두 슬롯에서 TWRP 부팅, TWRP의 ADB Sideload 메뉴로 이 ZIP 설치, 롬의 fastboot로 `boot_b` 쓰기와 슬롯 전환, 롬의 리커버리에서 MindTheGapps 17 설치, Play 스토어에서 앱 설치.
 
-**아직 확인하지 않은 것:** microSD 카드로 설치, 순정 안드로이드에서 시작하는 첫 단계, 이 빌드에서의 구글 앱 설치.
+**아직 확인하지 않은 것:** microSD 카드로 설치, 순정 안드로이드에서 시작하는 첫 단계.
 
 ### 알려진 문제
 
@@ -103,9 +103,13 @@ ZIP은 먼저 기기를 검사하고, **예상한 펌웨어의 T1A1이 아니면
 
 **Reboot → System**을 누릅니다. 첫 부팅은 약 2분 걸립니다.
 
-### 구글 앱 (선택, 이 빌드에서는 미확인)
+### 구글 앱 (선택)
 
-**첫 부팅 전에** 설치하세요. TWRP에서 **Reboot → Recovery**로 롬에 들어 있는 LineageOS 리커버리를 열고, **Apply update → Apply from ADB**에서 Android 17 arm64용 MindTheGapps를 sideload합니다. TWRP에서 설치하면 다른 슬롯에 설치될 수 있으니 피하세요. 구글 앱은 여기서 배포하지 않으므로 공식 배포처에서 받으세요.
+**첫 부팅 전에** 설치하세요. TWRP에서 **Reboot → Recovery**로 롬에 들어 있는 LineageOS 리커버리를 열고, **Apply update → Apply from ADB**에서 Android 17 arm64용 MindTheGapps를 sideload합니다(`MindTheGapps-17.0.0-arm64-20261127_104311.zip`로 확인). 다른 키로 서명된 파일이라 **Signature verification failed**(`error: 21`)가 나옵니다. **Install anyway?**에서 **Yes**를 누르고 `Done!`이 나올 때까지 기다리세요.
+
+롬을 이미 한 번 부팅했다면 재부팅하기 전에 **Factory reset → Format data/factory reset**도 하세요. 모든 데이터가 지워집니다.
+
+TWRP에서 설치하면 다른 슬롯에 설치될 수 있으니 피하세요. 구글 앱은 여기서 배포하지 않으므로 공식 배포처에서 받으세요.
 
 ## 나중에 TWRP로 들어가기
 

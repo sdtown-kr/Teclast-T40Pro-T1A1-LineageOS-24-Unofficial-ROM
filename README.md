@@ -44,9 +44,9 @@ Checked on this build: start, display and touch, setup, LTE data, SELinux enforc
 
 Checked on the test build before it, with the same kernel and drivers but SELinux permissive: Wi-Fi 2.4/5 GHz, Bluetooth audio, speaker and microphone, USB-C headphones, cameras (photo and video), GPS, calls (3G), SMS/MMS, microSD, USB OTG, USB tethering, rotation and automatic brightness, charging while powered off.
 
-Checked on a real T1A1 tablet: TWRP start in both slots, installing this ZIP with TWRP's ADB Sideload menu, writing `boot_b` and switching slots with the ROM's own fastboot.
+Checked on a real T1A1 tablet: TWRP start in both slots, installing this ZIP with TWRP's ADB Sideload menu, writing `boot_b` and switching slots with the ROM's own fastboot, installing MindTheGapps 17 from the ROM's recovery, and installing an app from Play Store.
 
-**Not tested yet:** installing from a microSD card, the first steps from stock Android, and Google apps on this build.
+**Not tested yet:** installing from a microSD card, and the first steps from stock Android.
 
 ### Known issues
 
@@ -103,9 +103,11 @@ It writes the ROM to slot b, TWRP to slot a, and erases user data. No separate w
 
 **Reboot → System**. The first start takes about 2 minutes.
 
-### Google apps (optional, not tested on this build)
+### Google apps (optional)
 
-Install them **before the first start**: in TWRP choose **Reboot → Recovery** to open the ROM's own LineageOS recovery, then **Apply update → Apply from ADB** and sideload a MindTheGapps package for Android 17, arm64. Do not install them from TWRP, which can pick the wrong slot. Get them from their official source; they are not distributed here.
+Install them **before the first start**: in TWRP choose **Reboot → Recovery** to open the ROM's own LineageOS recovery, then **Apply update → Apply from ADB** and sideload a MindTheGapps package for Android 17, arm64 (tested with `MindTheGapps-17.0.0-arm64-20261127_104311.zip`). The recovery says **Signature verification failed** (`error: 21`), because the package is signed with another key. Choose **Yes** at **Install anyway?** and wait for `Done!`.
+
+If the ROM has already been started once, also choose **Factory reset → Format data/factory reset** before restarting. This erases all data. Do not install them from TWRP, which can pick the wrong slot. Get them from their official source; they are not distributed here.
 
 ## Back to TWRP later
 
