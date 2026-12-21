@@ -61,11 +61,25 @@ Checked on a real T1A1 tablet: TWRP start in both slots, installing this ZIP wit
 ### 0. Before you start
 
 - The ID is **T1A1** and the stock firmware is **V1.02_20220802**.
-- The **bootloader is unlocked**. This guide does not cover unlocking.
+- The **bootloader is unlocked**. See [Unlocking the bootloader](#unlocking-the-bootloader).
 - Back up your data, and remove the Google account and the screen lock. **Everything will be erased.**
 - Keep a copy of the stock firmware package for your exact ID. It is the only way back to stock, because installing overwrites the stock system.
 - A PC with current `adb` and `fastboot`, and a battery above 50 %.
 - Compare the downloaded files with `SHA256SUMS`.
+
+### Unlocking the bootloader
+
+Only a rough outline. **We have not tested these steps on a T1A1**, so read the linked project first and follow its instructions. Unlocking erases all data and can go wrong.
+
+1. In Android, tap the build number 7 times, then turn on **OEM unlocking** and **USB debugging** in Developer options.
+2. Restart into the bootloader's fastboot mode with `adb reboot bootloader`.
+3. Unisoc bootloaders do not accept the usual `fastboot flashing unlock`. A tool reads the device's identifier token, signs it and sends it back.
+4. Confirm on the tablet. It erases its data and restarts.
+
+- [patrislav1/unisoc-unlock](https://github.com/patrislav1/unisoc-unlock): does steps 3 and 4; its author tested it with a T618 device of another brand.
+- [TomKing062/CVE-2022-38694_unlock_bootloader](https://github.com/TomKing062/CVE-2022-38694_unlock_bootloader): another method through the chip's download mode, for devices that refuse the first one. It is riskier; read its [wiki](https://github.com/TomKing062/CVE-2022-38694_unlock_bootloader/wiki) and never use a package made for another model.
+
+> ❗ Do not lock the bootloader again while this ROM or TWRP is installed. The tablet may no longer start.
 
 ### 1. Start TWRP
 
@@ -138,4 +152,4 @@ Vendor files, `dtb` and `dtbo` come from the stock firmware and belong to their 
 
 ## Credits
 
-LineageOS, TeamWin (TWRP), [Predat1000](https://github.com/Predat1000/twrp-teclast-t40pro-t1b1-eea) (TWRP for the T1B1), HamelinPorts, Hadenix, sprd-oss-devs, deadman96385, rtyutechstudio, Mashopy, OpenELA.
+LineageOS, TeamWin (TWRP), MindTheGapps, [Predat1000](https://github.com/Predat1000/twrp-teclast-t40pro-t1b1-eea) (TWRP for the T1B1), HamelinPorts, Hadenix, sprd-oss-devs, deadman96385, rtyutechstudio, Mashopy, OpenELA.

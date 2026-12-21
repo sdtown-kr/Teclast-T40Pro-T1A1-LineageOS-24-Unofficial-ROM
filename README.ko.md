@@ -61,11 +61,25 @@ T1A1 실기기에서 확인: 두 슬롯에서 TWRP 부팅, TWRP의 ADB Sideload 
 ### 0. 준비
 
 - ID가 **T1A1**이고 순정 펌웨어가 **V1.02_20220802**여야 합니다.
-- **부트로더가 언락**되어 있어야 합니다. 언락 방법은 이 문서에서 다루지 않습니다.
+- **부트로더가 언락**되어 있어야 합니다. 아래 [부트로더 언락](#부트로더-언락)을 참고하세요.
 - 데이터를 백업하고, 구글 계정과 화면 잠금을 해제하세요. **모든 데이터가 지워집니다.**
 - 본인 기기의 ID에 맞는 순정 펌웨어를 미리 받아 두세요. 설치하면 순정 시스템이 덮어써지므로, 순정으로 돌아가는 유일한 방법입니다.
 - 최신 `adb`와 `fastboot`가 설치된 PC, 배터리 50% 이상.
 - 받은 파일이 `SHA256SUMS`의 값과 같은지 확인하세요.
+
+### 부트로더 언락
+
+대략적인 순서만 적었습니다. **T1A1에서 이 순서를 직접 시험해 보지는 않았으니**, 아래 링크의 설명을 먼저 읽고 그대로 따르세요. 언락하면 모든 데이터가 지워지고, 잘못될 위험도 있습니다.
+
+1. 안드로이드에서 빌드 번호를 7번 누르고, 개발자 옵션에서 **OEM 잠금 해제**와 **USB 디버깅**을 켭니다.
+2. `adb reboot bootloader`로 부트로더의 fastboot 모드로 재부팅합니다.
+3. Unisoc 기기는 보통 쓰는 `fastboot flashing unlock`으로 풀리지 않습니다. 도구가 기기의 식별 토큰을 읽어 서명한 뒤 다시 보내는 방식입니다.
+4. 태블릿에서 확인을 누르면 데이터가 지워지고 재부팅됩니다.
+
+- [patrislav1/unisoc-unlock](https://github.com/patrislav1/unisoc-unlock): 3, 4번을 해 주는 도구입니다. 제작자가 다른 회사의 T618 기기에서 시험했습니다.
+- [TomKing062/CVE-2022-38694_unlock_bootloader](https://github.com/TomKing062/CVE-2022-38694_unlock_bootloader): 위 방법이 안 되는 기기를 위한, 칩의 다운로드 모드를 쓰는 방법입니다. 더 위험하니 [위키](https://github.com/TomKing062/CVE-2022-38694_unlock_bootloader/wiki)를 꼭 읽고, 다른 기종용 파일은 절대 쓰지 마세요.
+
+> ❗ 이 롬이나 TWRP가 설치된 상태에서 부트로더를 다시 잠그지 마세요. 태블릿이 켜지지 않을 수 있습니다.
 
 ### 1. TWRP 실행
 
@@ -140,4 +154,4 @@ Unisoc 플래싱 도구로 T1A1용 순정 펌웨어 전체를 설치합니다. �
 
 ## 감사한 분들
 
-LineageOS, TeamWin(TWRP), [Predat1000](https://github.com/Predat1000/twrp-teclast-t40pro-t1b1-eea)(T1B1용 TWRP), HamelinPorts, Hadenix, sprd-oss-devs, deadman96385, rtyutechstudio, Mashopy, OpenELA.
+LineageOS, TeamWin(TWRP), MindTheGapps, [Predat1000](https://github.com/Predat1000/twrp-teclast-t40pro-t1b1-eea)(T1B1용 TWRP), HamelinPorts, Hadenix, sprd-oss-devs, deadman96385, rtyutechstudio, Mashopy, OpenELA.
