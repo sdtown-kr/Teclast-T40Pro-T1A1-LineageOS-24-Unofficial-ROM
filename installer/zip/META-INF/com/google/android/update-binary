@@ -1,0 +1,40 @@
+#!/sbin/sh
+# LineageOS 24 (unofficial) installer for the Teclast T40 Pro, ID T1A1 only. Runs in TWRP.
+# Nothing is written before every check has passed.
+OUTFD=$2; ZIP=$3; BY=${T40_BY:-/dev/block/by-name}; T=${T40_TMP:-/tmp}
+say(){ if [ -n "$T40_TEST" ]; then echo "$*"; else printf 'ui_print %s\nui_print\n' "$*" >> /proc/self/fd/$OUTFD; fi; }
+stop(){ say " "; say "STOPPED: $*"; [ -n "$WROTE" ] && say "The tablet is only partly written. Do NOT reboot; install this ZIP again." || say "Nothing was written."; exit 1; }
+size(){ if [ -n "$T40_TEST" ]; then stat -c %s "$1"; else blockdev --getsize64 "$1"; fi; }
+hash(){ sha256sum "$1" | cut -c1-64; }
+unzip -p "$ZIP" t40/info > $T/t40info 2>/dev/null; [ -s $T/t40info ] || stop "the ZIP cannot be read"
+. $T/t40info
+say "LineageOS 24 (Android 17) unofficial $VERSION"; say "Teclast T40 Pro, ID T1A1 ONLY"; say "ALL DATA ON THE TABLET WILL BE ERASED"; say " "
+say "Checking the tablet..."
+[ -n "$T40_TEST" ] || [ "$(getprop ro.product.device)" = T40Pro_ROW ] || [ "$(getprop ro.build.product)" = T40Pro_ROW ] || stop "use the TWRP of this release"
+for p in super boot_a boot_b socko_b dtbo_b metadata userdata; do [ -e $BY/$p ] || stop "no partition $p: not a T40 Pro"; done
+[ "$(size $BY/super)" = "$SUPER_SIZE" ] || stop "other partition layout: this is not a T1A1"
+[ "$(size $BY/socko_b)" = "$SOCKO_SIZE" ] && [ "$(size $BY/boot_b)" = "$BOOT_SIZE" ] && [ "$(size $BY/boot_a)" = "$BOOT_SIZE" ] || stop "other partition sizes: this is not a T1A1"
+# The panel description differs between the T40 Pro variants; the ROM would show no picture with another one
+[ "$(hash $BY/dtbo_b)" = "$DTBO_SHA" ] || stop "the display data (dtbo) is not the one of a T1A1 with stock V1.02_20220802"
+case "$(readlink -f "$ZIP" 2>/dev/null)" in /data/*|/sdcard/*) stop "internal storage gets erased: use ADB sideload or a microSD card";; esac
+say "Checking the ZIP (about 2 minutes)..."
+stream(){ for i in $SUPER_PARTS; do unzip -p "$ZIP" t40/super.$i || return 1; done; }
+[ "$(stream | sha256sum | cut -c1-64)" = "$SUPER_SHA" ] || stop "super is damaged, download the ZIP again"
+for x in socko_b:$SOCKO_SHA boot_b:$BOOT_SHA boot_a:$TWRP_SHA; do [ "$(unzip -p "$ZIP" t40/${x%%:*}.img | sha256sum | cut -c1-64)" = "${x#*:}" ] || stop "${x%%:*} is damaged, download the ZIP again"; done
+if [ -z "$T40_TEST" ]; then
+ sync; for m in /sdcard /data /metadata /cache /system_root /system /system_ext /product /vendor; do umount $m; done >/dev/null 2>&1
+ grep -E '^/dev/block/(dm-|mmcblk0)' /proc/mounts >/dev/null && stop "a partition is still in use: restart TWRP and try again"
+fi
+check(){ sync; [ -n "$T40_TEST" ] || echo 3 > /proc/sys/vm/drop_caches; [ "$(head -c $2 $BY/$1 | sha256sum | cut -c1-64)" = "$3" ] || stop "$1 differs after writing"; say "  $1 verified"; }
+WROTE=1
+say "Writing the recovery to slot a..."; unzip -p "$ZIP" t40/boot_a.img > $BY/boot_a || stop "write boot_a"; check boot_a $BOOT_SIZE $TWRP_SHA
+say "Writing the system (some minutes)..."; stream > $BY/super || stop "write super"; check super $SUPER_SIZE $SUPER_SHA
+say "Writing drivers and boot image..."; unzip -p "$ZIP" t40/socko_b.img > $BY/socko_b || stop "write socko_b"; check socko_b $SOCKO_SIZE $SOCKO_SHA
+unzip -p "$ZIP" t40/boot_b.img > $BY/boot_b || stop "write boot_b"; check boot_b $BOOT_SIZE $BOOT_SHA
+say "Erasing user data..."
+dd if=/dev/zero of=$BY/metadata bs=1048576 count=$(( $(size $BY/metadata) / 1048576 )) conv=notrunc 2>/dev/null || stop "erase metadata"
+dd if=/dev/zero of=$BY/userdata bs=1048576 count=64 conv=notrunc 2>/dev/null || stop "erase userdata"
+sync; say " "; say "DONE."
+case "$(getprop ro.boot.slot_suffix 2>/dev/null)" in _a) say "Now choose Reboot > Slot B, then Reboot > System.";; *) say "Now choose Reboot > System.";; esac
+say "The first start takes about 2 minutes."
+exit 0
