@@ -44,9 +44,9 @@
 
 직전 시험 빌드에서 확인(커널과 드라이버는 같고 SELinux만 Permissive): Wi-Fi 2.4/5GHz, 블루투스 오디오, 스피커와 마이크, USB-C 이어폰, 카메라(사진, 동영상), GPS, 통화(3G), SMS/MMS, microSD, USB OTG, USB 테더링, 자동 회전과 자동 밝기, 전원 끈 상태의 충전.
 
-T1A1 실기기에서 확인: 두 슬롯에서 TWRP 부팅, TWRP에서 이 ZIP 설치, 롬의 fastboot로 `boot_b` 쓰기와 슬롯 전환.
+T1A1 실기기에서 확인: 두 슬롯에서 TWRP 부팅, TWRP의 ADB Sideload 메뉴로 이 ZIP 설치, 롬의 fastboot로 `boot_b` 쓰기와 슬롯 전환.
 
-**아직 확인하지 않은 것:** TWRP의 ADB Sideload 메뉴로 이 ZIP 설치, microSD 카드로 설치, 순정 안드로이드에서 시작하는 첫 단계, 이 빌드에서의 구글 앱 설치.
+**아직 확인하지 않은 것:** microSD 카드로 설치, 순정 안드로이드에서 시작하는 첫 단계, 이 빌드에서의 구글 앱 설치.
 
 ### 알려진 문제
 
@@ -90,6 +90,8 @@ TWRP에서 **Advanced → ADB Sideload**를 열고 밀어서 시작한 뒤, PC�
 ```
 adb sideload lineage-24-20261221-UNOFFICIAL-T40Pro-T1A1.zip
 ```
+
+태블릿 화면에 `DONE`이 나올 때까지 기다리세요. PC에는 약 94%에서 `adb: failed to read command: Success`가 나올 수 있는데, 태블릿에 `DONE`이 나왔다면 정상입니다.
 
 microSD 카드에 넣어 설치해도 됩니다. 내부 저장소는 지워지므로 거기에 두지 마세요.
 

@@ -44,9 +44,9 @@ Checked on this build: start, display and touch, setup, LTE data, SELinux enforc
 
 Checked on the test build before it, with the same kernel and drivers but SELinux permissive: Wi-Fi 2.4/5 GHz, Bluetooth audio, speaker and microphone, USB-C headphones, cameras (photo and video), GPS, calls (3G), SMS/MMS, microSD, USB OTG, USB tethering, rotation and automatic brightness, charging while powered off.
 
-Checked on a real T1A1 tablet: TWRP start in both slots, installing this ZIP in TWRP, writing `boot_b` and switching slots with the ROM's own fastboot.
+Checked on a real T1A1 tablet: TWRP start in both slots, installing this ZIP with TWRP's ADB Sideload menu, writing `boot_b` and switching slots with the ROM's own fastboot.
 
-**Not tested yet:** the ADB Sideload menu of TWRP with this ZIP, installing from a microSD card, the first steps from stock Android, and Google apps on this build.
+**Not tested yet:** installing from a microSD card, the first steps from stock Android, and Google apps on this build.
 
 ### Known issues
 
@@ -90,6 +90,8 @@ In TWRP choose **Advanced → ADB Sideload**, swipe to start, then on the PC:
 ```
 adb sideload lineage-24-20261221-UNOFFICIAL-T40Pro-T1A1.zip
 ```
+
+Wait until the tablet shows `DONE`. The PC may stop at about 94 % with `adb: failed to read command: Success`; that is normal if the tablet shows `DONE`.
 
 You can also install the ZIP from a microSD card. Do not put it on the internal storage, which is erased.
 
